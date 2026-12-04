@@ -85,7 +85,7 @@ exports.config = {
     // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
     // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
     // gets prepended directly.
-     baseUrl: 'https://testsheepnz.github.io/BasicCalculator.html',
+     baseUrl: 'https://testsheepnz.github.io',
     //
     // Default timeout for all waitFor* commands.
     waitforTimeout: 10000,
