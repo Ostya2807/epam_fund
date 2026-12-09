@@ -6,6 +6,9 @@ class HomePage extends BasePage{
         super("/")
     }
 
+    getCalculatorIcon(){
+        return $('#gotoBasicCalc');
+    }
 }
 
 module.exports = HomePage

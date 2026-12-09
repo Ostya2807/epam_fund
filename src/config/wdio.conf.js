@@ -1,3 +1,6 @@
+const fs = require('node:fs');
+const path = require('node:path');
+
 exports.config = {
     //
     // ====================
@@ -21,7 +24,7 @@ exports.config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        "../../tests/**/*.test.js"
+        "../tests/**/*.test.js"
         // ToDo: define location for spec files here
     ],
     // Patterns to exclude.
@@ -51,8 +54,15 @@ exports.config = {
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        browserName: 'chrome'
-    }],
+        browserName: 'MicrosoftEdge'
+    },
+        {
+            browserName: 'chrome'
+        },
+        {
+            browserName: 'Firefox'
+        }
+    ],
 
     //
     // ===================
@@ -85,7 +95,7 @@ exports.config = {
     // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
     // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
     // gets prepended directly.
-     baseUrl: 'https://testsheepnz.github.io',
+    baseUrl: 'https://testsheepnz.github.io',
     //
     // Default timeout for all waitFor* commands.
     waitforTimeout: 10000,
@@ -115,7 +125,7 @@ exports.config = {
     // Make sure you have the wdio adapter package for the specific framework installed
     // before running any tests.
     framework: 'mocha',
-    
+
     //
     // The number of times to retry the entire specfile when it fails as a whole
     // specFileRetries: 1,
@@ -232,8 +242,18 @@ exports.config = {
      * @param {boolean} result.passed    true if test has passed, otherwise false
      * @param {object}  result.retries   information about spec related retries, e.g. `{ attempts: 0, limit: 0 }`
      */
-    // afterTest: function(test, context, { error, result, duration, passed, retries }) {
-    // },
+    afterTest: async function (test, context, {error, result, duration, passed, retries}) {
+        if (!passed) {
+            const screenshotDir = path.resolve('./screenshots');
+            fs.mkdirSync(screenshotDir, {recursive: true});
+
+            const safeTitle = test.title.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            const fileName = `FAIL_${safeTitle}_${Date.now()}.png`;
+            const filePath = path.join(screenshotDir, fileName);
+
+            await browser.saveScreenshot(filePath);
+        }
+    },
 
 
     /**
@@ -279,22 +299,22 @@ exports.config = {
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
     /**
-    * Gets executed when a refresh happens.
-    * @param {string} oldSessionId session ID of the old session
-    * @param {string} newSessionId session ID of the new session
-    */
+     * Gets executed when a refresh happens.
+     * @param {string} oldSessionId session ID of the old session
+     * @param {string} newSessionId session ID of the new session
+     */
     // onReload: function(oldSessionId, newSessionId) {
     // }
     /**
-    * Hook that gets executed before a WebdriverIO assertion happens.
-    * @param {object} params information about the assertion to be executed
-    */
+     * Hook that gets executed before a WebdriverIO assertion happens.
+     * @param {object} params information about the assertion to be executed
+     */
     // beforeAssertion: function(params) {
     // }
     /**
-    * Hook that gets executed after a WebdriverIO assertion happened.
-    * @param {object} params information about the assertion that was executed, including its results
-    */
+     * Hook that gets executed after a WebdriverIO assertion happened.
+     * @param {object} params information about the assertion that was executed, including its results
+     */
     // afterAssertion: function(params) {
     // }
 }

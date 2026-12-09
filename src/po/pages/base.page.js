@@ -3,7 +3,7 @@ class BasePage{
 
     constructor(url){
         this.url = url;
-        this.navbar = new NavBar();
+
     }
 
     async open(){
