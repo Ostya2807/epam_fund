@@ -1,6 +1,6 @@
 const BasePage = require("./base.page");
 
-class HomaPage extends BasePage{
+class HomePage extends BasePage{
 
     constructor(){
         super("/")
@@ -9,4 +9,4 @@ class HomaPage extends BasePage{
 
 }
 
-module.exports = HomaPage
+module.exports = HomePage
