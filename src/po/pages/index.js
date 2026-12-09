@@ -5,5 +5,10 @@ function pages(name){
     const items = {
         home: new HomePage()
     }
-    return items[name];
+    return items[name.toLowerCase()];
+}
+
+module.exports = {
+    HomePage,
+    pages
 }

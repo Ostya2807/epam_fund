@@ -6,7 +6,6 @@ class HomePage extends BasePage{
         super("/")
     }
 
-
 }
 
 module.exports = HomePage
