@@ -3,10 +3,6 @@ class NavbarComponent {
         return $('nav');
     }
 
-    get name(){
-        return this.rootEL.$('.name');
-    }
-
     item(param) {
         const selectors = {
             numbergame: 'a[href*="index.html#the-number-game"]',

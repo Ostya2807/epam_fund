@@ -1,4 +1,4 @@
-const {pages} = require("./../po");
+const {pages, pagedata} = require("./../po");
 
 describe("Homepage ", () =>{
     beforeEach(async () => {
@@ -6,10 +6,10 @@ describe("Homepage ", () =>{
     })
 
     it('Check home page title', async () => {
-            await expect(browser).toHaveTitle("TestSheepNZ Resource Page");
+            await expect(browser).toHaveTitle(pagedata("home")["title"]);
     });
     it('Navigate to the basic calculator page', async () => {
         await pages("home").getCalculatorIcon().click();
-        await expect(browser).toHaveUrl("https://testsheepnz.github.io/BasicCalculator.html#main-body");
+        await expect(browser).toHaveUrl(pagedata("home")["calculatorUrl"]);
     });
 })

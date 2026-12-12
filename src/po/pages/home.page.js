@@ -11,4 +11,4 @@ class HomePage extends BasePage{
     }
 }
 
-module.exports = HomePage
+module.exports = HomePage;

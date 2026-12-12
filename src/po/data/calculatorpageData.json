@@ -1,0 +1,10 @@
+{
+  "title": "Basic Calculator",
+  "add": "0",
+  "subtract": "1",
+  "multiply": "2",
+  "divide": "3",
+  "concatenate": "4",
+  "firstnumber": "20",
+  "secondnumber": "10"
+}

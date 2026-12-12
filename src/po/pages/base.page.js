@@ -1,9 +1,7 @@
-const NavBar = require("./../components")
 class BasePage{
 
     constructor(url){
         this.url = url;
-
     }
 
     async open(){

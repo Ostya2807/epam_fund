@@ -1,6 +1,9 @@
 const pages = require("./pages");
-const {HomePage} = require("./pages");
+const {NavBar} = require("./components");
+const pagedata = require("./data");
+
 
 module.exports = {
     ...pages,
+    ...pagedata
 }
