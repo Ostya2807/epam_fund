@@ -1,12 +1,12 @@
 const BasePage = require("./base.page");
 
-class HomePage extends BasePage{
+class HomePage extends BasePage {
 
-    constructor(){
+    constructor() {
         super("/")
     }
 
-    getCalculatorIcon(){
+    getCalculatorIcon() {
         return $('#gotoBasicCalc');
     }
 }
